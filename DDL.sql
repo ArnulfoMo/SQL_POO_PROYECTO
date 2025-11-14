@@ -113,11 +113,17 @@ ALTER TABLE gamehub.games
 ADD CONSTRAINT FK_Games_Categories
 FOREIGN KEY (categories_id) REFERENCES gamehub.categories(id);
 
+ALTER TABLE gamehub.games
+ADD CONSTRAINT UQ_Games_Title_ReleaseDate UNIQUE (title, release_date);
+
+-- ------------------------------------------------------------
+-- Tabla: platforms
+-- ------------------------------------------------------------
+ALTER TABLE gamehub.platforms
+ADD CONSTRAINT UQ_Platforms_Name UNIQUE(name);
 
 -- ------------------------------------------------------------
 -- Tabla: players_games
--- Define clave compuesta (player_id, game_id) y relaciones con
--- las tablas players y games.
 -- ------------------------------------------------------------
 ALTER TABLE gamehub.players_games
 ADD CONSTRAINT PK_PG PRIMARY KEY (player_id, game_id);
@@ -133,8 +139,6 @@ FOREIGN KEY (game_id) REFERENCES gamehub.games(id);
 
 -- ------------------------------------------------------------
 -- Tabla: games_platforms
--- Define clave compuesta (games_id, platforms_id) y relaciones
--- con las tablas games y platforms.
 -- ------------------------------------------------------------
 ALTER TABLE gamehub.games_platforms
 ADD CONSTRAINT PK_GP PRIMARY KEY (games_id, platforms_id);
@@ -146,3 +150,4 @@ FOREIGN KEY (games_id) REFERENCES gamehub.games(id);
 ALTER TABLE gamehub.games_platforms
 ADD CONSTRAINT FK_GP_P
 FOREIGN KEY (platforms_id) REFERENCES gamehub.platforms(id);
+
