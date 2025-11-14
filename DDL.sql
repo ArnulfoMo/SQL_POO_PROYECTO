@@ -136,6 +136,17 @@ ALTER TABLE gamehub.players_games
 ADD CONSTRAINT FK_PG_G
 FOREIGN KEY (game_id) REFERENCES gamehub.games(id);
 
+--DROP COLUMN
+ALTER TABLE gamehub.players_games DROP COLUMN started_at;
+ALTER TABLE gamehub.players_games DROP COLUMN last_played_at;
+
+ALTER TABLE gamehub.players_games DROP CONSTRAINT DF__players_g__hours__44CA3770;
+ALTER TABLE gamehub.players_games DROP CONSTRAINT CK__players_g__hours__45BE5BA9;
+ALTER TABLE gamehub.players_games DROP COLUMN hours_played;
+
+--ADD COLUMN
+ALTER TABLE gamehub.players_games ADD registered_date DATETIME NOT NULL;
+
 
 -- ------------------------------------------------------------
 -- Tabla: games_platforms
@@ -151,3 +162,11 @@ ALTER TABLE gamehub.games_platforms
 ADD CONSTRAINT FK_GP_P
 FOREIGN KEY (platforms_id) REFERENCES gamehub.platforms(id);
 
+--DROP COLUMN
+ALTER TABLE gamehub.games_platforms DROP COLUMN edition;
+
+
+-- ------------------------------------------------------------
+-- Tabla: platforms
+-- ------------------------------------------------------------
+ALTER TABLE gamehub.platforms DROP COLUMN type;
